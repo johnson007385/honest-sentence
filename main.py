@@ -53,6 +53,8 @@ def validate(text: str) -> None:
         )
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single sentence on one line")
+    if text != text.strip():
+        raise ValueError("entry must not start or end with white space")
     if any(ord(c) < 0x20 for c in text):
         raise ValueError("entry contains control characters")
 
